@@ -52,7 +52,7 @@ public final class HudPicture {
     public static void begin() {
         mode = Mode.VANILLA;
         Minecraft client = Minecraft.getInstance();
-        if (!RenderCache.enabled || !enabled || broken || client.gui.overlay() != null) {
+        if (!RenderCache.enabled || !enabled || broken || client.gui.overlay() != null || Gnetum.savesHud()) {
             forget();
             return;
         }

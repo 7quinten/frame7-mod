@@ -288,7 +288,7 @@ public final class Keyframes {
     }
 
     private static boolean usable(Minecraft client) {
-        if (!active || !Instanced.enabled || failed || !RenderCache.enabled || client.level == null || client.gameRenderer.useImprovedTransparency()) {
+        if (!active || !Instanced.enabled || failed || !EntityCulling.fits() || !RenderCache.enabled || client.level == null || client.gameRenderer.useImprovedTransparency()) {
             return false;
         }
 
@@ -330,7 +330,7 @@ public final class Keyframes {
             PLAYERS.put(entity.getId(), keyed);
         }
 
-        if (keyed.exactUntil > frame) {
+        if (keyed.exactUntil > frame || !EntityCulling.drawn(entity)) {
             return false;
         }
 

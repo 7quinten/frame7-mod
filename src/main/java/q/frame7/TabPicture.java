@@ -36,7 +36,7 @@ public final class TabPicture {
     }
 
     public static void extract(GuiGraphicsExtractor graphics, boolean hearts, Consumer<GuiGraphicsExtractor> list) {
-        if (!RenderCache.enabled || !enabled || broken) {
+        if (!RenderCache.enabled || !enabled || broken || Gnetum.savesHud()) {
             stale = true;
             list.accept(graphics);
             return;
