@@ -1,0 +1,81 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/frame7.classtweaker")
+}
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    compileOnly "maven.modrinth:sodium:${project.sodium_version}"
+}
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": inputs.properties.version
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+    it.options.encoding = "UTF-8"
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+tasks.register("checkKeyframes", JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "q.frame7.CheckKeyframes"
+    jvmArgs "--enable-native-access=ALL-UNNAMED", "-XX:ActiveProcessorCount=2", "-Xmx384m"
+}
+
+tasks.register("checkFpsCounter", JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "q.frame7.CheckFpsCounter"
+    jvmArgs "-XX:ActiveProcessorCount=2", "-Xmx384m"
+}
+
+tasks.register("checkOwnCore", JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "q.frame7.CheckOwnCore"
+    jvmArgs "--enable-native-access=ALL-UNNAMED", "-Xmx384m"
+}
+
+tasks.register("checkTerrainShaders", JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath + configurations.compileClasspath
+    mainClass = "q.frame7.CheckTerrainShaders"
+    args = ["8", "2"]
+    jvmArgs "--enable-native-access=ALL-UNNAMED", "-XX:ActiveProcessorCount=2", "-Xmx512m"
+}

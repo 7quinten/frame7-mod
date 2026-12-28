@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "frame7",
+  "version": "${version}",
+  "name": "Frame7",
+  "description": "Client-side performance for Sodium: leaves out terrain hidden behind other terrain, draws players, chests, signs and other objects without rebuilding them every frame, and saves the HUD and player list as pictures. Looks the same and sends nothing to the server. Every part can be switched in Video Settings > Frame7, and F9 turns it all on or off.",
+  "authors": [
+    "Quinten7"
+  ],
+  "contact": {
+    "homepage": "https://github.com/7quinten/frame7-mod",
+    "sources": "https://github.com/7quinten/frame7-mod",
+    "issues": "https://github.com/7quinten/frame7-mod/issues"
+  },
+  "license": "All Rights Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "q.frame7.Frame7"
+    ],
+    "sodium:config_api_user": [
+      "q.frame7.Options"
+    ]
+  },
+  "accessWidener": "frame7.classtweaker",
+  "mixins": [
+    "frame7.mixins.json",
+    "frame7.extra.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "fabric-api": "*",
+    "sodium": "0.9.4"
+  }
+}

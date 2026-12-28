@@ -1,0 +1,24 @@
+Frame7
+Copyright (c) 2026 Quinten7. All Rights Reserved.
+
+You may:
+
+- download Frame7 and use it, on any server or in singleplayer;
+- read the source code, and build and change it for your own use;
+- make and publish videos, streams and screenshots with it, also paid ones;
+- include the unchanged jar in a modpack, if you name Frame7 and Quinten7 as
+  its author.
+
+You may not, without written permission from the author:
+
+- upload Frame7 anywhere else, apart from a modpack as described above;
+- publish or share changed versions, or other work that contains its code;
+- sell Frame7, or ask money for access to it.
+
+All other rights stay with the author.
+
+Frame7 comes as it is, without any warranty. The author is not liable for
+damage that comes from using it.
+
+The Gradle wrapper (gradlew, gradlew.bat and gradle/wrapper) is part of Gradle
+and keeps its own license, Apache 2.0.

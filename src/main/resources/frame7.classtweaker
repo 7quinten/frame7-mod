@@ -1,0 +1,83 @@
+classTweaker	v1	official
+
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher	stagedVertexBuffer	Lnet/minecraft/client/renderer/StagedVertexBuffer;
+mutable	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher	stagedVertexBuffer	Lnet/minecraft/client/renderer/StagedVertexBuffer;
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher	featureRenderers	Lnet/minecraft/client/renderer/feature/FeatureRendererMap;
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher	preparedFrame	Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+accessible	class	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PhaseSubmitGrouper
+accessible	class	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup	featureType	Lnet/minecraft/client/renderer/feature/FeatureRendererType;
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup	strictlyOrdered	Z
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup	fromInclusive	I
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedGroup	toInclusive	I
+accessible	method	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame	begin	(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Lnet/minecraft/client/renderer/SubmitNodeStorage;)Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame	allSubmits	Ljava/util/List;
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame	groupsByFeature	Ljava/util/Map;
+
+accessible	class	net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group
+accessible	method	net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group	<init>	(Lnet/minecraft/client/renderer/StagedVertexBuffer;Z)V
+accessible	field	net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer	currentGroup	Lnet/minecraft/client/renderer/feature/RenderTypeFeatureRenderer$Group;
+accessible	field	net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer	groups	Ljava/util/List;
+accessible	method	net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer	buildGroup	(Lnet/minecraft/client/renderer/feature/FeatureFrameContext;Ljava/util/List;)V
+
+accessible	class	net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool
+accessible	method	net/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool	tryRecycleBuffers	()V
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	stagingGpuBufferPool	Lnet/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	vertexBufferPool	Lnet/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	indexBufferPool	Lnet/minecraft/client/renderer/StagedVertexBuffer$GpuBufferPool;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	draws	Ljava/util/List;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	currentVertexBuffer	Lcom/mojang/renderpearl/api/buffers/GpuBuffer;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	currentIndexBuffer	Lcom/mojang/renderpearl/api/buffers/GpuBuffer;
+accessible	method	net/minecraft/client/renderer/StagedVertexBuffer	finishLastVertexBuilder	()V
+accessible	method	net/minecraft/client/renderer/StagedVertexBuffer	decodeSortingPoints	(Lnet/minecraft/client/renderer/StagedVertexBuffer$Draw;)Lcom/mojang/blaze3d/vertex/CompactVectorArray;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	format	Lcom/mojang/renderpearl/api/vertex/VertexFormat;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	primitiveTopology	Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	quadSorting	Lcom/mojang/blaze3d/vertex/VertexSorting;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	vertexBufferSlices	Ljava/util/List;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	vertexBufferSize	I
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	indexCount	I
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	vertexOffset	I
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	indexOffset	I
+accessible	method	net/minecraft/client/renderer/StagedVertexBuffer$Draw	indexType	()Lcom/mojang/renderpearl/api/pipeline/IndexType;
+accessible	method	net/minecraft/client/renderer/StagedVertexBuffer$Draw	freeVertexData	()V
+
+accessible	field	net/minecraft/client/gui/GuiGraphicsExtractor	guiRenderState	Lnet/minecraft/client/renderer/state/gui/GuiRenderState;
+
+accessible	field	net/minecraft/client/renderer/blockentity/SkullBlockRenderer	modelByType	Ljava/util/function/Function;
+
+accessible	field	net/minecraft/world/entity/Display	interpolationStartClientTick	J
+accessible	field	net/minecraft/world/entity/Display	interpolationDuration	I
+accessible	field	net/minecraft/world/entity/Display	updateRenderState	Z
+accessible	field	net/minecraft/world/entity/Display	updateStartTick	Z
+accessible	field	net/minecraft/world/entity/Display	updateInterpolationDuration	Z
+
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer	stagingBuffer	Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+accessible	field	net/minecraft/client/renderer/StagedVertexBuffer$Draw	vertexCount	I
+
+accessible	field	net/minecraft/client/model/geom/ModelPart	cubes	Ljava/util/List;
+accessible	field	net/minecraft/client/model/geom/ModelPart	children	Ljava/util/Map;
+accessible	field	net/minecraft/client/renderer/rendertype/RenderType	state	Lnet/minecraft/client/renderer/rendertype/RenderSetup;
+accessible	field	net/minecraft/client/renderer/rendertype/RenderSetup	textures	Ljava/util/Map;
+accessible	class	net/minecraft/client/renderer/rendertype/RenderSetup$TextureBinding
+
+accessible	field	com/mojang/blaze3d/vertex/BufferBuilder	buffer	Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;
+accessible	field	com/mojang/blaze3d/vertex/BufferBuilder	vertices	I
+accessible	field	com/mojang/blaze3d/vertex/BufferBuilder	vertexSize	I
+accessible	field	com/mojang/blaze3d/vertex/BufferBuilder	primitiveTopology	Lcom/mojang/renderpearl/api/pipeline/PrimitiveTopology;
+accessible	method	com/mojang/blaze3d/vertex/BufferBuilder	endLastVertex	()V
+
+accessible	method	net/minecraft/world/entity/Display$BlockDisplay	getBlockState	()Lnet/minecraft/world/level/block/state/BlockState;
+accessible	field	net/minecraft/world/entity/Display	DATA_TRANSLATION_ID	Lnet/minecraft/network/syncher/EntityDataAccessor;
+
+mutable	field	net/minecraft/client/renderer/entity/state/ArmedEntityRenderState	rightHandItemState	Lnet/minecraft/client/renderer/item/ItemStackRenderState;
+mutable	field	net/minecraft/client/renderer/entity/state/ArmedEntityRenderState	leftHandItemState	Lnet/minecraft/client/renderer/item/ItemStackRenderState;
+
+accessible	field	com/mojang/blaze3d/vertex/BufferBuilder	format	Lcom/mojang/renderpearl/api/vertex/VertexFormat;
+accessible	method	net/minecraft/client/renderer/feature/RenderTypeFeatureRenderer	getVertexBuilder	(Lnet/minecraft/client/renderer/rendertype/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;
+
+accessible	field	net/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame	groupsByPhase	Ljava/util/Map;
+
+accessible	class	net/minecraft/client/multiplayer/ClientChunkCache$Storage
+accessible	field	net/minecraft/client/multiplayer/ClientChunkCache	storage	Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;
+accessible	method	net/minecraft/client/multiplayer/ClientChunkCache$Storage	getIndex	(II)I
+accessible class net/minecraft/client/gui/render/GuiRenderer$Draw
