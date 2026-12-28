@@ -18,12 +18,12 @@ It helps most in towns full of chests and signs and with many players in view. H
 - Minecraft 26.3 (Java Edition)
 - Fabric Loader 0.19.5 or newer
 - Fabric API
-- Sodium 0.9.4, exactly this version
+- Sodium 0.9.4 or 0.9.2. The jar holds a build for each, and Fabric loads the one that fits. Other versions, also 0.9.3, don't work.
 
 ## Install
 
 1. Install Fabric Loader for Minecraft 26.3.
-2. Put Fabric API, Sodium 0.9.4 and the Frame7 jar in your `mods` folder.
+2. Put Fabric API, Sodium and the Frame7 jar in your `mods` folder.
 3. Start the game. Frame7 is on right away.
 
 ## Options
@@ -54,7 +54,7 @@ Open an issue on the [issues page](https://github.com/7quinten/frame7-mod/issues
 
 ## Building
 
-With Java 25: `./gradlew jar`. The jar ends up in `build/libs`.
+With Java 25: `./gradlew jar`. The jar ends up in `build/libs`. What differs between the two Sodium versions is in `src/sodium092` and `src/sodium094`; everything else is shared.
 
 ## Credits
 

@@ -13,6 +13,21 @@ loom {
     accessWidenerPath = file("src/main/resources/frame7.classtweaker")
 }
 
+configurations {
+    sodium092
+    sodium094
+}
+
+sourceSets {
+    main {
+        java.srcDir "src/sodium094/java"
+    }
+    old {
+        java.srcDirs = ["src/main/java", "src/sodium092/java"]
+        resources.srcDirs = ["src/main/resources"]
+    }
+}
+
 repositories {
     exclusiveContent {
         forRepository {
@@ -31,13 +46,43 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    compileOnly "maven.modrinth:sodium:${project.sodium_version}"
+    sodium092 "maven.modrinth:sodium:mc26.3-0.9.2-fabric"
+    sodium094 "maven.modrinth:sodium:mc26.3-0.9.4-fabric"
 }
 
-processResources {
+sourceSets {
+    old.compileClasspath = main.compileClasspath + configurations.sodium092
+    main.compileClasspath += configurations.sodium094
+}
+
+def forSodium = { task, sodium ->
+    task.inputs.property "version", project.version
+    task.filesMatching("fabric.mod.json") {
+        expand "version": project.version + "+sodium" + sodium, "sodium": sodium
+    }
+}
+forSodium(processResources, "0.9.4")
+forSodium(processOldResources, "0.9.2")
+
+jar {
+    archiveFileName = "frame7-sodium-0.9.4.jar"
+    destinationDirectory = layout.buildDirectory.dir("halves")
+    finalizedBy "bundle"
+}
+tasks.register("oldJar", Jar) {
+    from sourceSets.old.output
+    archiveFileName = "frame7-sodium-0.9.2.jar"
+    destinationDirectory = layout.buildDirectory.dir("halves")
+}
+tasks.register("bundle", Jar) {
+    archiveFileName = "frame7-${project.version}.jar"
+    destinationDirectory = layout.buildDirectory.dir("libs")
     inputs.property "version", project.version
-    filesMatching("fabric.mod.json") {
-        expand "version": inputs.properties.version
+    from("src/bundle") {
+        expand "version": project.version
+    }
+    into("META-INF/jars") {
+        from jar, oldJar
     }
 }
 
@@ -72,10 +117,12 @@ tasks.register("checkOwnCore", JavaExec) {
     jvmArgs "--enable-native-access=ALL-UNNAMED", "-Xmx384m"
 }
 
-tasks.register("checkTerrainShaders", JavaExec) {
-    dependsOn testClasses
-    classpath = sourceSets.test.runtimeClasspath + configurations.compileClasspath
-    mainClass = "q.frame7.CheckTerrainShaders"
-    args = ["8", "2"]
-    jvmArgs "--enable-native-access=ALL-UNNAMED", "-XX:ActiveProcessorCount=2", "-Xmx512m"
+["": ["main", "sodium094"], "Old": ["old", "sodium092"]].each { name, part ->
+    tasks.register("checkTerrainShaders" + name, JavaExec) {
+        dependsOn testClasses
+        classpath = sourceSets[part[0]].output + (sourceSets.test.runtimeClasspath - sourceSets.main.output) + configurations[part[1]]
+        mainClass = "q.frame7.CheckTerrainShaders"
+        args = ["8", "2"]
+        jvmArgs "--enable-native-access=ALL-UNNAMED", "-XX:ActiveProcessorCount=2", "-Xmx512m"
+    }
 }

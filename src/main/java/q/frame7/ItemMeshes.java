@@ -16,7 +16,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.caffeinemc.mods.sodium.api.texture.SpriteUtil;
-import net.caffeinemc.mods.sodium.client.model.quad.BakedQuadView;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.StagedVertexBuffer;
@@ -353,7 +352,7 @@ public final class ItemMeshes {
                 MemoryUtil.memPutFloat(to + 8, position.z());
                 MemoryUtil.memPutFloat(to + 12, UVPair.unpackU(uv));
                 MemoryUtil.memPutFloat(to + 16, UVPair.unpackV(uv));
-                MemoryUtil.memPutInt(to + 20, ((BakedQuadView) (Object) quad).sodium$getAccurateNormal(i));
+                MemoryUtil.memPutInt(to + 20, SodiumFit.normal(quad, i));
                 MemoryUtil.memPutInt(to + 24, material.tintIndex() + 1 | material.lightEmission() << 8);
                 to += CORNER_BYTES;
             }

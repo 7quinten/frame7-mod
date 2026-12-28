@@ -25,7 +25,7 @@ public final class ParticleQuads {
             return false;
         }
 
-        VertexBufferWriter writer = VertexBufferWriter.sodium$tryOf((com.mojang.blaze3d.vertex.VertexConsumer) builder);
+        VertexBufferWriter writer = SodiumFit.writer((com.mojang.blaze3d.vertex.VertexConsumer) builder);
         if (writer == null) {
             return false;
         }
@@ -56,7 +56,7 @@ public final class ParticleQuads {
                 ParticleVertex.put(at, c[6] * scale + x, c[7] * scale + y, c[8] * scale + z, u0, v0, abgr, light);
                 at += ParticleVertex.STRIDE;
                 ParticleVertex.put(at, c[9] * scale + x, c[10] * scale + y, c[11] * scale + z, u0, v1, abgr, light);
-                writer.sodium$push(stack, start, 4, ParticleVertex.FORMAT);
+                SodiumFit.push(writer, stack, start, 4, ParticleVertex.FORMAT);
             }
 
             return true;
@@ -74,7 +74,7 @@ public final class ParticleQuads {
             return 0;
         }
 
-        VertexBufferWriter writer = VertexBufferWriter.sodium$tryOf(builder);
+        VertexBufferWriter writer = SodiumFit.writer(builder);
         if (writer == null) {
             return 0;
         }
@@ -112,7 +112,7 @@ public final class ParticleQuads {
                     ParticleVertex.put(at, c[9] * scale + x, c[10] * scale + y, c[11] * scale + z, u0, v1, abgr, light);
                     at += ParticleVertex.STRIDE;
                 }
-                writer.sodium$push(stack, start, n * 4, ParticleVertex.FORMAT);
+                SodiumFit.push(writer, stack, start, n * 4, ParticleVertex.FORMAT);
                 done += n;
             }
         } catch (RuntimeException | OutOfMemoryError e) {

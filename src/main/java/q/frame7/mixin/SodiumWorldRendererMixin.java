@@ -4,10 +4,10 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.caffeinemc.mods.sodium.client.render.chunk.region.RenderRegion;
-import net.caffeinemc.mods.sodium.client.render.viewport.CameraTransform;
 import net.caffeinemc.mods.sodium.client.render.viewport.Viewport;
 import net.minecraft.client.Camera;
 import org.joml.Matrix4f;
+import q.frame7.SodiumFit;
 import q.frame7.SteadyLists;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.textures.GpuSampler;
@@ -41,7 +41,7 @@ public abstract class SodiumWorldRendererMixin {
         RenderPass pass, ChunkSectionLayerGroup group, ChunkRenderMatrices matrices, double x, double y, double z, GpuSampler sampler, OitStage stage, CallbackInfo ci
     ) {
         if (HiddenTerrain.isReady() && group == ChunkSectionLayerGroup.OPAQUE && stage == null && this.renderSectionManager.getChunkRenderer() instanceof HiddenTerrain.Renderer renderer) {
-            this.uniformBufferManager.update(matrices, this.lastFogParameters, new CameraTransform(x, y, z));
+            SodiumFit.uniforms(this.uniformBufferManager, matrices, this.lastFogParameters, x, y, z);
             if (HiddenTerrain.draw(pass, renderer, this.uniformBufferManager.getUniformBuffer(), this.uniformBufferManager.getSectionTimeInfo(), sampler)) {
                 ci.cancel();
             }

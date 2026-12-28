@@ -876,7 +876,7 @@ public final class MergedFaces {
     }
 
     private static final String VERTEX_OUT = "layout(location = 1) out vec2 v_TexCoord;";
-    private static final String FRAGMENT_IN = "layout(location = 3) in float v_fadeFactor;";
+    private static final String FRAGMENT_IN = "layout(location = 3) in float " + SodiumFit.FADE + ";";
     private static final String FRAGMENT_FIRST = """
             vec4 color = u_UseRGSS ? sampleRGSS(u_BlockTex, v_TexCoord, u_TexelSize) : sampleNearest(u_BlockTex, v_TexCoord, u_TexelSize);
             color *= v_Color; // Apply per-vertex color modulator
@@ -995,7 +995,7 @@ public final class MergedFaces {
                 return vec4(vec3(uvec3(c, c >> 8u, c >> 16u) & 255u) / 255.0, 1.0);
             }
 
-            // Sodium's own, because it also depends on its fog setting
+            // Sodium's own, because it can depend on its fog setting
             vec2 frame7_distance(vec3 p) {
                 return getFragDistance(p);
             }

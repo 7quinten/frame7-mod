@@ -491,9 +491,9 @@ public final class HiddenTerrain {
             }
 
             long at = regionData + (long) count * REGION_BYTES;
-            MemoryUtil.memPutFloat(at, region.getOriginX() - camera.intX);
-            MemoryUtil.memPutFloat(at + 4, region.getOriginY() - camera.intY);
-            MemoryUtil.memPutFloat(at + 8, region.getOriginZ() - camera.intZ);
+            MemoryUtil.memPutFloat(at, region.getOriginX() - camera.intX - SodiumFit.inOffset(camera.fracX));
+            MemoryUtil.memPutFloat(at + 4, region.getOriginY() - camera.intY - SodiumFit.inOffset(camera.fracY));
+            MemoryUtil.memPutFloat(at + 8, region.getOriginZ() - camera.intZ - SodiumFit.inOffset(camera.fracZ));
             MemoryUtil.memPutInt(at + 12, Math.toIntExact(now - region.getCreationTime()));
             MemoryUtil.memPutInt(at + 16, region.getId());
             MemoryUtil.memPutInt(at + 20, ours.slot);
@@ -935,7 +935,8 @@ public final class HiddenTerrain {
 
         void box(uint at, uint section, uint bounds, out vec3 low, out vec3 high) {
             vec3 origin = uintBitsToFloat(uvec3(region[at * 6u], region[at * 6u + 1u], region[at * 6u + 2u]))
-                + vec3((uvec3(section) >> uvec3(5u, 0u, 2u)) & uvec3(7u, 3u, 7u)) * 16.0 - 8.0 - cameraOffset;
+                + vec3((uvec3(section) >> uvec3(5u, 0u, 2u)) & uvec3(7u, 3u, 7u)) * 16.0 - 8.0""" + SodiumFit.BOX_CAMERA + """
+                ;
             low = origin + vec3((uvec3(bounds) >> uvec3(0u, 10u, 20u)) & 31u);
             high = origin + vec3(((uvec3(bounds) >> uvec3(5u, 15u, 25u)) & 31u) + 1u);
             float more = 0.01 + length(max(abs(low), abs(high))) * 0.0001;
@@ -956,7 +957,8 @@ public final class HiddenTerrain {
         layout(std430, binding = 4) buffer Counts { uint counts[]; };
         layout(std430, binding = 5) writeonly buffer Draws { uint draws[]; };
         layout(std430, binding = 6) writeonly buffer Boxes { uvec4 boxes[]; };
-        layout(std140, binding = 30) uniform Globals { mat4 projection; mat4 modelView; vec4 fogColor; vec3 cameraOffset; };
+        layout(std140, binding = 30) uniform Globals { mat4 projection; mat4 modelView; """ + SodiumFit.BOX_GLOBALS + """
+         };
         uniform uint frame;
         uniform uint phase;
         uniform uint bases[64];
@@ -1097,7 +1099,8 @@ public final class HiddenTerrain {
 
     private static final String BOX_CORNERS = """
         #version 430 core
-        layout(std140, binding = 30) uniform Globals { mat4 projection; mat4 modelView; vec4 fogColor; vec3 cameraOffset; };
+        layout(std140, binding = 30) uniform Globals { mat4 projection; mat4 modelView; """ + SodiumFit.BOX_GLOBALS + """
+         };
         layout(std430, binding = 6) readonly buffer Boxes { uvec4 boxes[]; };
         flat out uint key;
 

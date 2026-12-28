@@ -184,7 +184,7 @@ final class PlantFaces {
         return coord(a, 5, shift) == left && coord(a, 10, shift) == right ? right - left : 0;
     }
 
-    static final String POSITION = "vec3 position = (_vert_position + translation) - u_CameraOffset;";
+    static final String POSITION = SodiumFit.POSITION;
     static final String ORIENT = """
             if ((_material_params & 64u) != 0u) {
                 // The exact width along each axis, in Sodium's 1/32768 block steps, kept in the colour's last byte
@@ -198,7 +198,8 @@ final class PlantFaces {
                 vec2 left = _vert_position.xz - (right ? span : vec2(0.0));
                 vec2 normal = vec2(-span.y, span.x);
                 vec3 eye = -transpose(mat3(u_ModelViewMatrix)) * u_ModelViewMatrix[3].xyz;
-                if (dot(normal, left + translation.xz - u_CameraOffset.xz - eye.xz) > 0.0) {
+                if (dot(normal, left + translation.xz""" + SodiumFit.CAMERA_XZ + """
+                     - eye.xz) > 0.0) {
                     _vert_position.xz += right ? -span : span;
                 }
             }

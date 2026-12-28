@@ -99,11 +99,14 @@ public final class CheckTerrainShaders {
         Matcher plainRegion = ((Pattern) constant("REGION_VALUES")).matcher(vertex);
         String ownPlain = plainRegion.find() ? plainRegion.replaceFirst(Matcher.quoteReplacement((String) constant("REGION_INPUT"))) : null;
 
+        String corners = file("assets/sodium/shaders/include/chunk_vertex.glsl");
+        List<String> always = corners.contains("USE_VERTEX_COMPRESSION") ? List.of("USE_VERTEX_COMPRESSION", "USE_FOG") : List.of();
         Map<String, String> transparency = Map.of("OIT", "", "OIT_WAVELET_RANK", "2", "OIT_COEFF_COUNT", args[0], "OIT_COEFF_ATTACHMENT_COUNT", args[1]);
         for (String round : new String[] {"", "USE_SPHERICAL_FOG"}) {
             for (String pass : new String[] {"solid", "cutout", "translucent"}) {
                 for (String stage : pass.equals("translucent") ? new String[] {"", "OIT_DEPTH_BOUNDS", "OIT_TRANSMITTANCE", "OIT_ACCUMULATE"} : new String[] {""}) {
                     Map<String, String> defines = new LinkedHashMap<>();
+                    always.forEach(define -> defines.put(define, ""));
                     if (!round.isEmpty()) {
                         defines.put(round, "");
                     }
@@ -137,12 +140,12 @@ public final class CheckTerrainShaders {
         check("picking the terrain", (String) constant("SELECT"), COMPUTE, Map.of(), true);
         check("boxes, corners", (String) constant("BOX_CORNERS"), VERTEX, Map.of(), true);
         check("boxes, pixels", (String) constant("BOX_PIXELS"), FRAGMENT, Map.of(), true);
-        if (mergedVertex != null && compile(mergedVertex.replace("u_CameraOffset", "u_CameraOfset"), VERTEX, Map.of(), false) == null) {
+        if (mergedVertex != null && compile(mergedVertex.replace("u_ProjectionMatrix", "u_ProjectionMatix"), VERTEX, Map.of(), false) == null) {
             FAILED.add("a wrong name wasn't noticed, so this check is worth nothing");
         }
 
         FAILED.forEach(failed -> System.out.println("FAIL " + failed));
-        System.out.println(passed + " shaders compile, " + FAILED.size() + " problems");
+        System.out.println((always.isEmpty() ? "Sodium 0.9.4: " : "Sodium 0.9.2: ") + passed + " shaders compile, " + FAILED.size() + " problems");
         if (!FAILED.isEmpty()) {
             System.exit(1);
         }

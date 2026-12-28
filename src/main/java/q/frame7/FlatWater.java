@@ -219,7 +219,7 @@ public final class FlatWater {
     public static final String DEFINE = "FRAME7_WATER";
     public static volatile boolean shader = true;
     static String widen(String source, String way) {
-        String distance = "layout(location = 2) " + way + " vec2 v_FragDistance;", fade = "layout(location = 3) " + way + " float v_fadeFactor;";
+        String distance = "layout(location = 2) " + way + " vec2 v_FragDistance;", fade = "layout(location = 3) " + way + " float " + SodiumFit.FADE + ";";
         if (source.split(java.util.regex.Pattern.quote(distance), -1).length != 2 || source.split(java.util.regex.Pattern.quote(fade), -1).length != 2) {
             return null;
         }
@@ -234,10 +234,10 @@ public final class FlatWater {
 
             #ifdef FRAME7_WATER
             layout(location = 3) WAY vec4 frame7_Wide3;
-            #define v_fadeFactor frame7_Wide3.x
+            #define FADE frame7_Wide3.x
             #define frame7_Origin frame7_Wide3.yzw
             #else
-            """.replace("WAY", way) + fade + "\n#endif\n");
+            """.replace("WAY", way).replace("FADE", SodiumFit.FADE) + fade + "\n#endif\n");
     }
 
     static final String SPAN = """

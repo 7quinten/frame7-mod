@@ -16,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import q.frame7.FlatWater;
+import q.frame7.SodiumFit;
 
 @Mixin(value = DefaultFluidRenderer.class, remap = false)
 public abstract class SodiumWaterMixin {
@@ -39,13 +40,11 @@ public abstract class SodiumWaterMixin {
             return;
         }
         for (int i = 0; i < 4; i++) {
-            ChunkVertexEncoder.Vertex.writeVertex(this.vertices[flip ? (3 - i + 1) & 3 : i],
-                offset.getX() + quad.sodium$getX(i), offset.getY() + quad.sodium$getY(i), offset.getZ() + quad.sodium$getZ(i),
-                this.quadColors[i], this.brightness[i], quad.sodium$getTexU(i), quad.sodium$getTexV(i), this.quadLightData.lm[i]);
+            SodiumFit.corner(this.vertices[flip ? (3 - i + 1) & 3 : i], offset, quad, i, this.quadColors[i], this.brightness[i], this.quadLightData.lm[i]);
         }
         if (FlatWater.hold(builder, collector, material, facing, flip, this.vertices)) {
-            if (quad.sodium$getSprite() != null) {
-                builder.addSprite(quad.sodium$getSprite());
+            if (SodiumFit.sprite(quad) != null) {
+                builder.addSprite(SodiumFit.sprite(quad));
             }
             ci.cancel();
         }

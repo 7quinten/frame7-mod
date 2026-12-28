@@ -5,14 +5,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.RenderPass;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.caffeinemc.mods.sodium.client.gpu.device.batch.MultiDrawBatch;
 import net.caffeinemc.mods.sodium.client.render.chunk.DefaultChunkRenderer;
 import net.caffeinemc.mods.sodium.client.render.chunk.ShaderChunkRenderer;
 import net.caffeinemc.mods.sodium.client.render.chunk.SharedQuadIndexBuffer;
 import net.caffeinemc.mods.sodium.client.render.chunk.data.SectionRenderDataStorage;
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.ChunkRenderListIterable;
-import net.caffeinemc.mods.sodium.client.render.chunk.terrain.TerrainRenderPass;
 import net.caffeinemc.mods.sodium.client.render.chunk.vertex.format.ChunkVertexType;
 import net.caffeinemc.mods.sodium.client.render.viewport.CameraTransform;
 import org.spongepowered.asm.mixin.Final;
@@ -72,14 +70,6 @@ public abstract class SodiumChunkRendererMixin extends ShaderChunkRenderer imple
         if (MergedFaces.on() && "u_SectionTimeInfo".equals(name)) {
             MergedFaces.bind(pass);
         }
-    }
-
-    @Override
-    public RenderPipeline frame7$pipeline(TerrainRenderPass pass) {
-        this.begin(pass, null);
-        RenderPipeline program = this.activeProgram;
-        this.end();
-        return program;
     }
 
     @Override

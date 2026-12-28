@@ -2,7 +2,6 @@ package q.frame7.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.caffeinemc.mods.sodium.client.SodiumClientMod;
 import net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager;
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.SortedRenderLists;
 import net.caffeinemc.mods.sodium.client.render.chunk.lists.VisibleChunkCollector;
@@ -17,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import q.frame7.MergedFaces;
+import q.frame7.SodiumFit;
 import q.frame7.SteadyLists;
 
 @Mixin(value = RenderSectionManager.class, remap = false)
@@ -71,7 +71,7 @@ public abstract class SodiumSectionManagerMixin {
         try {
             SectionTree best = this.findBestTree(viewport, fog);
             float distance = this.getSearchDistance(fog);
-            if (best == null || distance < best.buildDistance || SodiumClientMod.options().performance.useSphericalRenderFog) {
+            if (best == null || distance < best.buildDistance || SodiumFit.roundFog()) {
                 SteadyLists.forget();
                 original.call(viewport, fog);
                 return;
@@ -91,7 +91,7 @@ public abstract class SodiumSectionManagerMixin {
             }
 
             VisibleChunkCollector collector = new VisibleChunkCollector(this.regions, this.frame);
-            best.traverse(collector, wide, distance, false);
+            SodiumFit.walk(best, collector, wide, distance);
             this.renderLists = collector.createRenderLists(viewport);
             this.renderTree = best;
             SteadyLists.made(best, viewport, distance, this.renderLists);

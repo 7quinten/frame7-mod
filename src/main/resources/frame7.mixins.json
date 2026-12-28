@@ -74,6 +74,7 @@
     "SodiumMultiForestAccessor",
     "SodiumNativeBufferMixin",
     "SodiumOffsetCacheMixin",
+    "SodiumPipelineMixin",
     "SodiumRadixSortMixin",
     "SodiumRegionManagerMixin",
     "SodiumRegionMixin",
