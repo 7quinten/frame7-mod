@@ -27,8 +27,8 @@ public final class Backend {
         known = "OpenGL".equals(name) ? 1 : 0;
         openGl = known;
         if (known == 0) {
-            LOGGER.info("Frame7: the game runs on {}, so the parts that talk to OpenGL directly are off: leaving out hidden terrain, merged faces, "
-                + "two frames ahead and skipping repeated driver calls. Everything else works as usual.", name);
+            LOGGER.info("Frame7: the game runs on {}, so the parts that talk to OpenGL directly are off: leaving out hidden terrain, merged faces "
+                + "and skipping repeated driver calls. Everything else works as usual.", name);
         }
 
         return known == 1;

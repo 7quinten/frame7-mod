@@ -37,7 +37,7 @@ Every part has its own switch, with an explanation, in **Video Settings > Frame7
 ## Known limits
 
 - **Shader packs (Iris):** most of the terrain, player and object parts switch off while a shader pack is on.
-- **Vulkan:** hidden terrain, the kept terrain list, merged far faces, keyframes for far players, two frames ahead and fewer picture switches only work on OpenGL. They stay off when the game runs on Vulkan.
+- **Vulkan:** hidden terrain, the kept terrain list, merged far faces, and keyframes for far players only work on OpenGL. They stay off when the game runs on Vulkan. Next to Iris or Polydium, two frames ahead and fewer picture switches stay off there too.
 - **Improved Transparency:** keyframes for far players and the saved signs, item frames, armor stands and similar objects switch off, and see-through player models are drawn the normal way.
 - **Own core** only works on Windows, with 8 or more processor threads.
 - **Tested on:** Windows with an AMD graphics card. It has hardly been tested with NVIDIA cards, and not with Intel graphics, Linux or macOS.

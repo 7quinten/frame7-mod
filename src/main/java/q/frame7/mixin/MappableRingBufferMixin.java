@@ -30,7 +30,7 @@ public abstract class MappableRingBufferMixin {
         at = @At(value = "INVOKE", target = "Lcom/mojang/renderpearl/api/commands/CommandEncoder;createFence()Lcom/mojang/renderpearl/api/commands/GpuFence;")
     )
     private GpuFence frame7$fence(CommandEncoder encoder, Operation<GpuFence> original) {
-        if (!FramesAhead.exactFences || !q.frame7.Backend.openGl() || !FramesAhead.afterHandover || this.frame7$touchedAfter == FramesAhead.handovers) {
+        if (!FramesAhead.exactFences || !FramesAhead.afterHandover || this.frame7$touchedAfter == FramesAhead.handovers) {
             return original.call(encoder);
         }
 

@@ -13,6 +13,8 @@ public final class FramesAhead {
     public static long handovers;
     public static boolean afterHandover;
     public static boolean fenceForLastHandover;
+    public static boolean windowReady = true;
+    public static long completed;
 
     public static float waiting;
     public static boolean cardBound;
@@ -30,6 +32,12 @@ public final class FramesAhead {
         exactFences = true;
     }
 
+    public static void widenedVulkan() {
+        slots = 3;
+        windowReady = false;
+        exactFences = true;
+    }
+
     public static void submitted(long waitNs) {
         waited += waitNs;
         frames++;
@@ -44,6 +52,6 @@ public final class FramesAhead {
             frames = 0;
         }
 
-        depth = allowed && slots == 3 && RenderCache.enabled && !cardBound ? 3 : 2;
+        depth = allowed && slots == 3 && windowReady && RenderCache.enabled && !cardBound ? 3 : 2;
     }
 }

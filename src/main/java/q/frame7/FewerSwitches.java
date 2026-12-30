@@ -7,6 +7,7 @@ public final class FewerSwitches {
     private static final float PER_REFRESH = Float.parseFloat(System.getProperty("frame7.perRefresh", "2"));
     private static final float START = 2.0F;
     private static final float STOP = 1.5F;
+    private static final float FLOOR = 1.1F;
     private static final long PACE_EVERY = 200_000_000L;
     private static final long REFRESH_EVERY = 1_000_000_000L;
 
@@ -22,6 +23,7 @@ public final class FewerSwitches {
     private static long due;
     private static long paceFrom;
     private static int paceFrames;
+    private static long paceShowing;
 
     private FewerSwitches() {
     }
@@ -31,9 +33,13 @@ public final class FewerSwitches {
         refreshAt = 0L;
     }
 
+    public static void showing(long nanos) {
+        paceShowing += nanos;
+    }
+
     public static boolean skip() {
         skipped = false;
-        if (!enabled || !noVsync || !RenderCache.enabled || !Backend.openGl()) {
+        if (!enabled || !noVsync || !RenderCache.enabled) {
             active = false;
             return false;
         }
@@ -49,9 +55,11 @@ public final class FewerSwitches {
         paceFrames++;
         long span = now - paceFrom;
         if (span > PACE_EVERY) {
-            active = between != 0L && (double) between * paceFrames / span >= (active ? STOP : START);
+            double perSwitch = (double) between * paceFrames;
+            active = perSwitch / Math.max(span - paceShowing, 1L) >= (active ? STOP : START) && perSwitch / span >= FLOOR;
             paceFrom = now;
             paceFrames = 0;
+            paceShowing = 0L;
         }
 
         if (!active || now - due >= 0L || due - now > between) {

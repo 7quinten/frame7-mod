@@ -86,7 +86,7 @@ public final class Retained {
     @Nullable
     private static ClientLevel level;
     private static boolean active;
-    private static boolean broken;
+    private static final Retry RETRY = new Retry();
     private static boolean wasScoping;
     private static final Map<BlockEntity[], OutOfReach> REMAINING = new Reference2ObjectOpenHashMap<>();
     private static Vec3 cameraPosition = Vec3.ZERO;
@@ -204,7 +204,7 @@ public final class Retained {
         try {
             if (!RenderCache.enabled
                 || !enabled
-                || broken
+                || RETRY.isOff()
                 || level == null
                 || client.gameRenderer.useImprovedTransparency()
                 || fog.environmentalEnd < 64.0F
@@ -438,13 +438,15 @@ public final class Retained {
     }
 
     private static void fail(Throwable e) {
-        LOGGER.error("Frame7: the retained frame failed and is off until the game restarts", e);
-        broken = true;
+        if (!RETRY.isOff()) {
+            LOGGER.error("Frame7: the retained frame {}", RETRY.failed(), e);
+        }
+
         clear();
     }
 
     public static String describe() {
-        StringBuilder text = new StringBuilder("active=%s broken=%s longest=%.2fms".formatted(active, broken, longestWorkNanos / 1.0e6));
+        StringBuilder text = new StringBuilder("active=%s broken=%s longest=%.2fms".formatted(active, RETRY.isOff(), longestWorkNanos / 1.0e6));
         longestWorkNanos = 0L;
         for (Layer layer : layers) {
             text.append(" %s=%d/%d(%d builds, %.1fms over %d frames)".formatted(

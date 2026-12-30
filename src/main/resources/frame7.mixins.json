@@ -16,6 +16,7 @@
     "ClientPacketListenerMixin",
     "CuboidGizmoMixin",
     "DecoratedPotBlockEntityMixin",
+    "DestructionQueueMixin",
     "DrawableGizmoPrimitivesMixin",
     "EntityHitboxDebugRendererMixin",
     "EntityMixin",
@@ -48,8 +49,10 @@
     "MinecraftMixin",
     "ModelFeatureRendererMixin",
     "MutableComponentMixin",
+    "PalettedTextureManagerMixin",
     "ParticleEngineMixin",
     "ParticleMixin",
+    "PendingRecycleMixin",
     "PlayerTabOverlayMixin",
     "PreparedFrameMixin",
     "QuadParticleRenderStateMixin",
@@ -91,6 +94,9 @@
     "VertexArrayMixin",
     "VertexArraySeparateMixin",
     "VertexFormatMixin",
+    "VulkanFenceMixin",
+    "VulkanFramesAheadMixin",
+    "VulkanSurfaceMixin",
     "WeatherEffectRendererMixin"
   ],
   "injectors": {

@@ -84,7 +84,7 @@ public final class Keyframes {
     private static final Kind[] TRANSLUCENT = {Kind.SHADOWS, Kind.MODELS, Kind.NAME_TAGS, Kind.TEXTS, Kind.CUSTOM, Kind.BLOCKS_AND_ITEMS};
 
     public static boolean building;
-    private static boolean failed;
+    private static final Retry RETRY = new Retry();
     private static boolean on;
     private static long frame;
     private static long tick;
@@ -288,7 +288,7 @@ public final class Keyframes {
     }
 
     private static boolean usable(Minecraft client) {
-        if (!active || !Instanced.enabled || failed || !EntityCulling.fits() || !RenderCache.enabled || client.level == null || client.gameRenderer.useImprovedTransparency()) {
+        if (!active || !Instanced.enabled || RETRY.isOff() || !EntityCulling.fits() || !RenderCache.enabled || client.level == null || client.gameRenderer.useImprovedTransparency()) {
             return false;
         }
 
@@ -1195,9 +1195,8 @@ public final class Keyframes {
     }
 
     static void fail(Throwable e) {
-        if (!failed) {
-            failed = true;
-            LOGGER.error("Frame7: keyframes for far players failed and are off until restart", e);
+        if (!RETRY.isOff()) {
+            LOGGER.error("Frame7: drawing far players from keyframes {}", RETRY.failed(), e);
         }
     }
 }

@@ -13,7 +13,9 @@ import org.spongepowered.asm.service.MixinService;
 
 public final class MixinPlugin implements IMixinConfigPlugin {
     private static final Logger LOGGER = LoggerFactory.getLogger("Frame7");
-    private static final String FRAMES_AHEAD = "q.frame7.mixin.FramesAheadMixin";
+    private static final Set<String> FRAMES_AHEAD = Set.of("q.frame7.mixin.FramesAheadMixin", "q.frame7.mixin.VulkanFramesAheadMixin");
+    private static final Set<String> VULKAN = Set.of("q.frame7.mixin.VulkanFramesAheadMixin", "q.frame7.mixin.VulkanFenceMixin", "q.frame7.mixin.VulkanSurfaceMixin");
+    private static final List<String> OWN_VULKAN = List.of("iris", "polydium");
     private static final String LUNAR_PACKAGE = "com.moonsworth.";
     private static final List<String> LUNAR_FILES = List.of(
         "mixins.lunar_lib-render_modern.json",
@@ -23,9 +25,13 @@ public final class MixinPlugin implements IMixinConfigPlugin {
     );
 
     private boolean lunar;
+    private boolean ownVulkan;
 
     @Override
     public void onLoad(String mixinPackage) {
+        for (String mod : OWN_VULKAN) {
+            this.ownVulkan |= FabricLoader.getInstance().isModLoaded(mod);
+        }
         String sign = lunarSign();
         this.lunar = sign != null;
         if (this.lunar) {
@@ -35,7 +41,7 @@ public final class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        return !this.lunar || !mixinClassName.equals(FRAMES_AHEAD);
+        return !(this.lunar && FRAMES_AHEAD.contains(mixinClassName)) && !(this.ownVulkan && VULKAN.contains(mixinClassName));
     }
 
     static String lunarSign() {

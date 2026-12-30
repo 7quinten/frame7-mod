@@ -26,6 +26,13 @@ public abstract class GlSurfaceMixin {
 
     @WrapOperation(method = "present", at = @At(value = "INVOKE", target = "Lorg/lwjgl/sdl/SDLVideo;SDL_GL_SwapWindow(J)Z"), require = 0)
     private boolean frame7$show(long window, Operation<Boolean> swap) {
-        return FewerSwitches.leftOut() || swap.call(window);
+        if (FewerSwitches.leftOut()) {
+            return true;
+        }
+
+        long start = System.nanoTime();
+        boolean shown = swap.call(window);
+        FewerSwitches.showing(System.nanoTime() - start);
+        return shown;
     }
 }
